@@ -1,0 +1,19 @@
+# Optional: local PostgreSQL for development, if you don't have PostgreSQL installed.
+# Credentials come from your .env file (POSTGRES_USER / POSTGRES_PASSWORD / POSTGRES_DB).
+# Usage: docker compose --env-file .env up -d
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-barberos}
+      TZ: UTC
+    ports:
+      - "5432:5432"
+    volumes:
+      - barberos_pgdata:/var/lib/postgresql/data
+
+volumes:
+  barberos_pgdata:
